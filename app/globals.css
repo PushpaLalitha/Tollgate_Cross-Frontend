@@ -1,0 +1,593 @@
+@import "tailwindcss";
+
+/* Google Fonts - Loaded via Next.js font optimization in layout.jsx */
+/* Inter + JetBrains Mono (Option 1) and IBM Plex Sans + IBM Plex Mono (Option 2) */
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+/* Extended color and design tokens */
+:root {
+  /* Add custom animations for oily/glassy shimmer effects */
+  --animate-shimmer: shimmer 2s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  /* Font variables - will be dynamically set by ThemeContext */
+  --font-sans: var(--font-inter, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --font-mono: var(--font-jetbrains-mono, 'JetBrains Mono', 'Courier New', monospace);
+  
+  /* Letter spacing for premium fonts */
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-tighter: -0.02em;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Shimmer animation for oily effect */
+@keyframes shimmer {
+  0%,
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+/* Floating animation for icon */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1.1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.15);
+  }
+}
+
+/* Slide down animation for dropdown menus */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+    transform: translateY(0);
+  }
+}
+
+/* Animated background lines for auth page */
+@keyframes slide-horizontal {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-vertical {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollBotName {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-100% + 100px));
+  }
+}
+
+.animate-slide-horizontal {
+  animation: slide-horizontal linear infinite;
+}
+
+.animate-slide-vertical {
+  animation: slide-vertical linear infinite;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: rgba(var(--color-ring), 0.5);
+  }
+  
+  html {
+    font-family: var(--font-sans) !important;
+    letter-spacing: var(--letter-spacing-tight, normal);
+  }
+  
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans) !important;
+    letter-spacing: var(--letter-spacing-tight, normal);
+  }
+  
+  /* Override Tailwind's default font classes */
+  .font-sans {
+    font-family: var(--font-sans) !important;
+  }
+}
+
+/* ==========================================
+   DYNAMIC THEME UTILITIES
+   ========================================== */
+
+/* Themed input focus - uses CSS custom properties set by ThemeContext */
+.themed-input-focus:focus {
+  border-color: var(--theme-primary) !important;
+  box-shadow: 0 0 0 3px rgba(var(--theme-primary-rgb), 0.1) !important;
+}
+
+/* Themed button gradient */
+.themed-btn-gradient {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+  box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
+}
+
+.themed-btn-gradient:hover {
+  box-shadow: 0 6px 16px rgba(var(--theme-primary-rgb), 0.4);
+}
+
+/* Themed text color */
+.themed-text {
+  color: var(--theme-primary);
+}
+
+/* Themed border */
+.themed-border {
+  border-color: var(--theme-primary);
+}
+
+/* Themed background (light) */
+.themed-bg-light {
+  background-color: var(--theme-light);
+}
+
+/* Themed background (primary) */
+.themed-bg-primary {
+  background-color: var(--theme-primary);
+}
+
+/* Themed shadow */
+.themed-shadow {
+  box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.25);
+}
+
+/* Themed hover background */
+.themed-hover-bg:hover {
+  background-color: rgba(var(--theme-primary-rgb), 0.1);
+}
+
+/* Themed profile section background */
+.themed-profile-bg {
+  border-color: rgba(var(--theme-primary-rgb), 0.2) !important;
+  background: linear-gradient(135deg, rgba(var(--theme-primary-rgb), 0.08) 0%, rgba(var(--theme-primary-rgb), 0.15) 100%) !important;
+  transition: background 300ms ease;
+}
+
+.themed-profile-bg:hover {
+  background: linear-gradient(135deg, rgba(var(--theme-primary-rgb), 0.15) 0%, rgba(var(--theme-primary-rgb), 0.25) 100%) !important;
+}
+
+/* ==========================================
+   BOT NAME SCROLLING ANIMATION
+   ========================================== */
+.bot-name-wrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.bot-name-text {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* Activate scrolling animation on row hover */
+tr:hover .bot-name-text {
+  animation: scrollBotName 1.5s linear infinite;
+  background: linear-gradient(90deg, #18181b, #52525b, #18181b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+/* ==========================================
+   CUSTOM SCROLLBAR STYLING - DEFAULT COLORS WITH HOVER EFFECT
+   ========================================== */
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(243, 244, 246, 0.5); /* Light gray track */
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    rgba(156, 163, 175, 0.5),
+    rgba(107, 114, 128, 0.6),
+    rgba(156, 163, 175, 0.5)
+  );
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(75, 85, 99, 0.95),
+    rgba(55, 65, 81, 1),
+    rgba(75, 85, 99, 0.95)
+  );
+  background-clip: padding-box;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 0 2px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  transform: scaleX(1.5);
+  width: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  cursor: grab;
+  margin-left: -2px;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(
+    to bottom,
+    rgba(55, 65, 81, 0.95),
+    rgba(31, 41, 55, 1),
+    rgba(55, 65, 81, 0.95)
+  );
+  background-clip: padding-box;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  cursor: grabbing;
+  transform: scaleX(1.15);
+}
+
+::-webkit-scrollbar-corner {
+  background: rgba(243, 244, 246, 0.5);
+}
+
+/* Firefox - Default colors */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 114, 128, 0.6) rgba(243, 244, 246, 0.5);
+}
+
+/* Custom scrollbar for specific containers */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    rgba(156, 163, 175, 0.5),
+    rgba(107, 114, 128, 0.6),
+    rgba(156, 163, 175, 0.5)
+  );
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(75, 85, 99, 0.9),
+    rgba(55, 65, 81, 1),
+    rgba(75, 85, 99, 0.9)
+  );
+  box-shadow: 
+    0 3px 8px rgba(0, 0, 0, 0.3),
+    0 0 0 1.5px rgba(255, 255, 255, 0.2);
+  transform: scaleX(1.6);
+  width: 10px;
+  cursor: grab;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  margin-left: -2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(243, 244, 246, 0.5);
+}
+
+/* Themed scrollbar (uses theme colors - more prominent with gradient) */
+.themed-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.6),
+    rgba(var(--theme-secondary-rgb, 96, 165, 250), 0.6),
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.6)
+  );
+  box-shadow: 0 2px 5px rgba(var(--theme-primary-rgb, 59, 130, 246), 0.25);
+}
+
+.themed-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.8),
+    rgba(var(--theme-secondary-rgb, 96, 165, 250), 0.8),
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.8)
+  );
+  box-shadow: 0 3px 8px rgba(var(--theme-primary-rgb, 59, 130, 246), 0.35);
+  transform: scaleX(1.2);
+  width: 10px;
+  cursor: grab;
+}
+
+.themed-scrollbar::-webkit-scrollbar-track {
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.08),
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.12),
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.08)
+  );
+}
+
+/* ==========================================
+   HIDE NEXT.JS DEV OVERLAY & ISSUES BADGE
+   ========================================== */
+
+/* Hide Next.js dev overlay and issues badge */
+#__next-build-watcher,
+#__next-build-watcher *,
+[data-nextjs-portal],
+[data-nextjs-portal] *,
+.nextjs-toast-errors-parent,
+.nextjs-toast-errors-parent *,
+[class*="__next-build-watcher"],
+[class*="__next-build-watcher"] *,
+[class*="nextjs-portal"],
+[class*="nextjs-portal"] *,
+[class*="nextjs-toast"],
+[class*="nextjs-toast"] *,
+[class*="issues"],
+[class*="Issues"],
+[data-issues],
+[data-issue-count],
+[aria-label*="issues" i],
+[aria-label*="Issues" i] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ==========================================
+   FONT UTILITY CLASSES FOR NUMERIC VALUES
+   ========================================== */
+
+/* Utility classes for monospace fonts (prices, amounts, percentages) */
+.price,
+.amount,
+.percentage,
+.font-mono-numeric {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums; /* Aligns numbers perfectly */
+  letter-spacing: var(--letter-spacing-tighter, normal); /* Tighter monospace for modern look */
+}
+
+/* Apply monospace to all numeric values in tables */
+table td[class*="font-mono"],
+table .font-mono {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global font application - ensure fonts apply everywhere */
+/* Apply to all elements except monospace-specific classes */
+html,
+html *:not(.font-mono):not(.font-mono-numeric):not(.price):not(.amount):not(.percentage):not([class*="font-mono"]) {
+  font-family: var(--font-sans) !important;
+}
+
+/* Ensure monospace classes use the correct font */
+html .font-mono,
+html .price,
+html .amount,
+html .percentage,
+html .font-mono-numeric,
+html table td[class*="font-mono"] {
+  font-family: var(--font-mono) !important;
+}
+
+/* Data attribute based font application for stronger specificity */
+html[data-font="inter"],
+html[data-font="inter"] *:not(.font-mono):not(.font-mono-numeric):not(.price):not(.amount):not(.percentage) {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+html[data-font="roboto"],
+html[data-font="roboto"] *:not(.font-mono):not(.font-mono-numeric):not(.price):not(.amount):not(.percentage) {
+  font-family: var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+html[data-font="sourceSans"],
+html[data-font="sourceSans"] *:not(.font-mono):not(.font-mono-numeric):not(.price):not(.amount):not(.percentage) {
+  font-family: var(--font-lato), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+html[data-font="openSans"],
+html[data-font="openSans"] *:not(.font-mono):not(.font-mono-numeric):not(.price):not(.amount):not(.percentage) {
+  font-family: var(--font-open-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+html[data-font="manrope"],
+html[data-font="manrope"] *:not(.font-mono):not(.font-mono-numeric):not(.price):not(.amount):not(.percentage) {
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+/* Monospace fonts for each font pair */
+html[data-font="inter"] .font-mono,
+html[data-font="inter"] .price,
+html[data-font="inter"] .amount,
+html[data-font="inter"] .percentage {
+  font-family: var(--font-jetbrains-mono), 'Courier New', monospace !important;
+}
+
+html[data-font="roboto"] .font-mono,
+html[data-font="roboto"] .price,
+html[data-font="roboto"] .amount,
+html[data-font="roboto"] .percentage {
+  font-family: var(--font-roboto-mono), 'Courier New', monospace !important;
+}
+
+html[data-font="sourceSans"] .font-mono,
+html[data-font="sourceSans"] .price,
+html[data-font="sourceSans"] .amount,
+html[data-font="sourceSans"] .percentage {
+  font-family: var(--font-space-mono), 'Courier New', monospace !important;
+}
+
+html[data-font="openSans"] .font-mono,
+html[data-font="openSans"] .price,
+html[data-font="openSans"] .amount,
+html[data-font="openSans"] .percentage {
+  font-family: var(--font-inconsolata), 'Courier New', monospace !important;
+}
+
+html[data-font="manrope"] .font-mono,
+html[data-font="manrope"] .price,
+html[data-font="manrope"] .amount,
+html[data-font="manrope"] .percentage {
+  font-family: var(--font-roboto-mono), 'Courier New', monospace !important;
+}

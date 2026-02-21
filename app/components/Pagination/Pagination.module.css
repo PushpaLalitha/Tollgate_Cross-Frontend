@@ -1,0 +1,459 @@
+/**
+ * Pagination Component Styles
+ * 
+ * Modern, minimal pagination design with:
+ * - Dynamic theme color support
+ * - Smooth transitions and animations
+ * - Responsive design
+ * - Accessibility features
+ * - Clean, professional appearance
+ */
+
+/* ============================================
+   WRAPPER & LAYOUT
+   ============================================ */
+
+.paginationWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  user-select: none;
+  background-color: white;
+  border-top: 1px solid rgba(229, 231, 235, 1);
+}
+
+/* ============================================
+   MAIN PAGINATION CONTAINER
+   ============================================ */
+
+.paginationContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   NAVIGATION BUTTONS (PREV/NEXT)
+   ============================================ */
+
+.navButton {
+  width: 2rem; /* 32px */
+  height: 2rem; /* 32px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem; /* 6px - slightly rounded */
+  background-color: white;
+  border: 1px solid rgba(209, 213, 219, 1); /* gray-300 */
+  color: rgba(107, 114, 128, 1); /* gray-600 */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  flex-shrink: 0;
+}
+
+.navButton:hover:not(.disabled) {
+  background-color: var(--theme-primary, #3b82f6);
+  border-color: var(--theme-primary, #3b82f6);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(var(--theme-primary-rgb, 59, 130, 246), 0.2);
+}
+
+.navButton:active:not(.disabled) {
+  transform: scale(0.98);
+}
+
+.navButton.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: rgba(243, 244, 246, 0.5);
+}
+
+.navButton:focus-visible {
+  outline: 2px solid var(--theme-primary, #3b82f6);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   PAGE NUMBERS CONTAINER
+   ============================================ */
+
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* 4px */
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   PAGE BUTTONS
+   ============================================ */
+
+.pageButton {
+  min-width: 2rem; /* 32px */
+  height: 2rem; /* 32px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5rem;
+  border-radius: 0.375rem; /* 6px */
+  background-color: white;
+  border: 1px solid rgba(229, 231, 235, 1); /* gray-200 */
+  color: rgba(107, 114, 128, 1); /* gray-600 */
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+
+.pageButton:hover:not(.active) {
+  background-color: rgba(243, 244, 246, 1); /* gray-100 */
+  color: rgba(17, 24, 39, 1); /* gray-900 */
+  border-color: rgba(229, 231, 235, 1); /* gray-200 */
+}
+
+.pageButton:active:not(.active) {
+  transform: scale(0.95);
+}
+
+/* Active page button - Theme colored */
+.pageButton.active {
+  background-color: var(--theme-primary, #3b82f6);
+  border-color: var(--theme-primary, #3b82f6);
+  color: white;
+  font-weight: 600;
+  cursor: default;
+}
+
+.pageButton.active:hover {
+  background-color: var(--theme-primary, #3b82f6);
+  border-color: var(--theme-primary, #3b82f6);
+}
+
+.pageButton:focus-visible {
+  outline: 2px solid var(--theme-primary, #3b82f6);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   ELLIPSIS (DOTS)
+   ============================================ */
+
+.dots {
+  min-width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(156, 163, 175, 1); /* gray-400 */
+  font-size: 0.875rem;
+  font-weight: 500;
+  user-select: none;
+  padding: 0 0.25rem;
+}
+
+/* ============================================
+   ITEMS PER PAGE SELECTOR
+   ============================================ */
+
+.itemsPerPageContainer {
+  position: relative;
+  margin-left: 0.75rem;
+}
+
+.itemsPerPageButton {
+  min-width: 6rem; /* 96px */
+  height: 2rem; /* 32px */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.625rem;
+  gap: 0.375rem;
+  border-radius: 0.375rem; /* 6px */
+  background-color: white;
+  border: 1px solid rgba(209, 213, 219, 1); /* gray-300 */
+  color: rgba(55, 65, 81, 1); /* gray-700 */
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.itemsPerPageButton:hover {
+  background-color: rgba(229, 231, 235, 1); /* gray-200 */
+  border-color: rgba(209, 213, 219, 1); /* gray-300 */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.itemsPerPageButton:focus-visible {
+  outline: 2px solid var(--theme-primary, #3b82f6);
+  outline-offset: 2px;
+}
+
+.itemsPerPageText {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dropdownIcon {
+  transition: transform 0.2s ease-in-out;
+  flex-shrink: 0;
+}
+
+.dropdownIcon.open {
+  transform: rotate(180deg);
+}
+
+/* ============================================
+   DROPDOWN MENU
+   ============================================ */
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 10rem; /* 160px */
+  background-color: white;
+  border: 1px solid rgba(229, 231, 235, 1); /* gray-200 */
+  border-radius: 0.75rem; /* 12px */
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  z-index: 50;
+  overflow: hidden;
+  animation: dropdownFadeIn 0.2s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdownItem {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  background-color: white;
+  border: none;
+  color: rgba(55, 65, 81, 1); /* gray-700 */
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  display: block;
+}
+
+.dropdownItem:hover {
+  background-color: rgba(var(--theme-primary-rgb, 59, 130, 246), 0.08);
+  color: var(--theme-primary, #3b82f6);
+}
+
+.dropdownItem.selected {
+  background-color: rgba(var(--theme-primary-rgb, 59, 130, 246), 0.12);
+  color: var(--theme-primary, #3b82f6);
+  font-weight: 600;
+}
+
+.dropdownItem:active {
+  background-color: rgba(var(--theme-primary-rgb, 59, 130, 246), 0.15);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+.progressBarContainer {
+  width: 100%;
+  max-width: 32rem; /* 512px */
+  margin-top: 0.5rem;
+}
+
+.progressBarTrack {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(229, 231, 235, 1); /* gray-200 */
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    var(--theme-primary, #3b82f6),
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.7)
+  );
+  border-radius: 9999px;
+  transition: width 0.3s ease-in-out;
+  position: relative;
+  box-shadow: 0 0 8px rgba(var(--theme-primary-rgb, 59, 130, 246), 0.4);
+}
+
+/* Animated shimmer effect on progress bar */
+.progressBarFill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================
+   ITEM RANGE DISPLAY
+   ============================================ */
+
+.itemRange {
+  font-size: 0.875rem; /* 14px */
+  color: rgba(107, 114, 128, 1); /* gray-600 */
+  font-weight: 400;
+  text-align: left;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.rangeHighlight {
+  color: rgba(17, 24, 39, 1); /* gray-900 */
+  font-weight: 600;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 640px) {
+  .paginationContainer {
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+  }
+
+  .navButton,
+  .pageButton {
+    min-width: 2rem; /* 32px */
+    height: 2rem; /* 32px */
+    font-size: 0.75rem; /* 12px */
+  }
+
+  .dots {
+    min-width: 2rem;
+    height: 2rem;
+  }
+
+  .itemsPerPageButton {
+    min-width: 6rem; /* 96px */
+    height: 2rem;
+    font-size: 0.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .itemsPerPageContainer {
+    margin-left: 0.25rem;
+  }
+
+  .progressBarContainer {
+    max-width: 100%;
+    padding: 0 0.5rem;
+  }
+
+  .itemRange {
+    font-size: 0.75rem;
+    padding: 0 0.5rem;
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  .paginationWrapper {
+    display: none;
+  }
+}
+
+/* ============================================
+   DARK MODE SUPPORT (Optional)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  .navButton {
+    background-color: rgba(55, 65, 81, 1);
+    border-color: rgba(75, 85, 99, 1);
+    color: rgba(229, 231, 235, 1);
+  }
+
+  .navButton.disabled {
+    background-color: rgba(55, 65, 81, 0.5);
+  }
+
+  .pageButton {
+    color: rgba(229, 231, 235, 1);
+  }
+
+  .pageButton:hover:not(.active) {
+    background-color: rgba(55, 65, 81, 1);
+    color: white;
+    border-color: rgba(75, 85, 99, 1);
+  }
+
+  .itemsPerPageButton {
+    background-color: rgba(55, 65, 81, 1);
+    border-color: rgba(75, 85, 99, 1);
+    color: rgba(229, 231, 235, 1);
+  }
+
+  .itemsPerPageButton:hover {
+    background-color: rgba(75, 85, 99, 1);
+    border-color: rgba(107, 114, 128, 1);
+  }
+
+  .dropdown {
+    background-color: rgba(31, 41, 55, 1);
+    border-color: rgba(75, 85, 99, 1);
+  }
+
+  .dropdownItem {
+    background-color: rgba(31, 41, 55, 1);
+    color: rgba(229, 231, 235, 1);
+  }
+
+  .progressBarTrack {
+    background-color: rgba(75, 85, 99, 1);
+  }
+
+  .itemRange {
+    color: rgba(156, 163, 175, 1);
+  }
+}
+

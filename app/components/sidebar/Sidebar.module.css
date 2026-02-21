@@ -1,0 +1,361 @@
+/* ============================================
+   SIDEBAR STYLES - Modern Gradient Design
+   ============================================
+   
+   Features:
+   - Smooth gradient pill animation for active items
+   - No harsh borders or focus outlines
+   - Polished shadows and rounded corners
+   - Subtle hover and focus effects
+   - Maintains state without rerenders
+   
+   Recommended Icon Libraries:
+   - React Icons (already in use)
+   - Lucide Icons
+   - Phosphor Icons
+   ============================================ */
+
+/* Remove default focus outlines and add custom focus styles */
+.menuButton:focus,
+.menuLink:focus {
+  outline: none;
+}
+
+/* =========================================================
+   HIERARCHICAL ACTIVE STATES - USING EXISTING COLORS ONLY
+   ========================================================= */
+
+/* PRIMARY ACTIVE (Level 3) - Full Gradient (95% opacity) - Direct Click */
+.primaryActive {
+  position: relative;
+  background: linear-gradient(135deg,
+      rgba(var(--theme-primary-rgb), 0.95) 0%,
+      rgba(var(--theme-primary-rgb), 0.85) 100%) !important;
+  color: white !important;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 12px rgba(var(--theme-primary-rgb), 0.25),
+    0 2px 6px rgba(var(--theme-primary-rgb), 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  font-weight: 700;
+}
+
+.primaryActive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.2),
+      transparent,
+      rgba(255, 255, 255, 0.1));
+  opacity: 1;
+}
+
+/* Override all child elements to white */
+.primaryActive * {
+  color: white !important;
+}
+
+.primaryActive .iconWrapper {
+  background: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.primaryActive .menuIcon {
+  color: white !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+}
+
+.primaryActive .menuText {
+  color: white !important;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* SECONDARY ACTIVE (Level 2) - Light Gradient (15% opacity) + Border - Parent Dropdown */
+.secondaryActive {
+  background: linear-gradient(135deg,
+      rgba(var(--theme-primary-rgb), 0.15) 0%,
+      rgba(var(--theme-primary-rgb), 0.12) 100%) !important;
+  border-left: 3px solid var(--theme-primary) !important;
+  border-radius: 12px;
+  padding-left: calc(0.75rem - 3px);
+  /* Adjust for border width */
+}
+
+.secondaryActive span {
+  color: var(--theme-primary) !important;
+  font-weight: 700;
+}
+
+.secondaryActive .iconWrapper {
+  background: rgba(var(--theme-primary-rgb), 0.15) !important;
+}
+
+.secondaryActive .menuIcon {
+  color: var(--theme-primary) !important;
+}
+
+.secondaryActive svg {
+  color: var(--theme-primary) !important;
+}
+
+/* TERTIARY ACTIVE (Level 1) - Very Light Gradient (6% opacity) + Thin Border - Grandparent */
+.tertiaryActive {
+  background: linear-gradient(135deg,
+      rgba(var(--theme-primary-rgb), 0.06) 0%,
+      rgba(var(--theme-primary-rgb), 0.05) 100%) !important;
+  border-left: 2px solid rgba(var(--theme-primary-rgb), 0.4) !important;
+  border-radius: 12px;
+  padding-left: calc(0.75rem - 2px);
+  /* Adjust for thinner border */
+}
+
+.tertiaryActive span {
+  color: var(--theme-dark) !important;
+  font-weight: 600;
+}
+
+.tertiaryActive .iconWrapper {
+  background: rgba(var(--theme-primary-rgb), 0.1) !important;
+  box-shadow: 0 0 0 2px rgba(var(--theme-primary-rgb), 0.15);
+}
+
+.tertiaryActive .menuIcon {
+  color: var(--theme-primary) !important;
+}
+
+/* SUBMENU VARIANTS */
+
+/* Submenu button with secondary active state */
+.submenuButton.secondaryActive {
+  background: linear-gradient(135deg,
+      rgba(var(--theme-primary-rgb), 0.12) 0%,
+      rgba(var(--theme-primary-rgb), 0.1) 100%) !important;
+  border-left: 2px solid var(--theme-primary) !important;
+  border-radius: 8px;
+  padding-left: calc(0.75rem - 2px);
+}
+
+/* Nested link primary active */
+.nestedLink.primaryActive,
+.nestedSubmenuItem.primaryActive {
+  background: linear-gradient(135deg,
+      rgba(var(--theme-primary-rgb), 0.95) 0%,
+      rgba(var(--theme-primary-rgb), 0.85) 100%) !important;
+  color: white !important;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.nestedLink.primaryActive *,
+.nestedSubmenuItem.primaryActive * {
+  color: white !important;
+}
+
+/* COLLAPSED SIDEBAR ACTIVE STATES */
+/* When sidebar is collapsed, show active state on icon only */
+.menuButton.primaryActive .iconWrapper,
+.menuLink.primaryActive .iconWrapper {
+  background: linear-gradient(135deg,
+      rgba(var(--theme-primary-rgb), 0.95),
+      rgba(var(--theme-primary-rgb), 0.85)) !important;
+  box-shadow: 0 0 12px rgba(var(--theme-primary-rgb), 0.4) !important;
+}
+
+.menuButton.secondaryActive .iconWrapper {
+  background: rgba(var(--theme-primary-rgb), 0.2) !important;
+  box-shadow: 0 0 8px rgba(var(--theme-primary-rgb), 0.3);
+}
+
+.menuButton.tertiaryActive .iconWrapper {
+  background: rgba(var(--theme-primary-rgb), 0.12) !important;
+  box-shadow: 0 0 4px rgba(var(--theme-primary-rgb), 0.2);
+}
+
+/* Hover state - instant background change only, don't override active states */
+.menuButton:hover:not(.primaryActive):not(.secondaryActive):not(.tertiaryActive),
+.menuLink:hover:not(.primaryActive) {
+  background: rgba(249, 250, 251, 0.8);
+  transition: background-color 100ms ease;
+}
+
+.menuButton:hover:not(.primaryActive):not(.secondaryActive):not(.tertiaryActive) .iconWrapper,
+.menuLink:hover:not(.primaryActive) .iconWrapper {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.menuButton:hover:not(.primaryActive):not(.secondaryActive):not(.tertiaryActive) .menuText,
+.menuLink:hover:not(.primaryActive) .menuText {
+  color: #18181b;
+}
+
+/* Focus state - simple outline */
+.menuButton:focus-visible,
+.menuLink:focus-visible {
+  outline: 2px solid rgba(var(--theme-primary-rgb), 0.5);
+  outline-offset: 2px;
+}
+
+/* Icon wrapper - GPU accelerated, minimal transitions */
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  will-change: transform;
+  transform: translateZ(0);
+  /* Force GPU acceleration */
+}
+
+/* Menu icon styling - no transitions */
+.menuIcon {
+  font-size: 18px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
+}
+
+/* Menu text styling - no transitions */
+.menuText {
+  font-size: 16px;
+  font-weight: 600;
+  color: #3f3f46;
+  letter-spacing: -0.01em;
+}
+
+/* Submenu items - minimal transitions */
+.submenuItem {
+  position: relative;
+  border-radius: 8px;
+  transition: background-color 100ms ease;
+}
+
+.submenuItemActive {
+  background: linear-gradient(135deg,
+      rgba(var(--theme-primary-rgb), 0.12) 0%,
+      rgba(var(--theme-primary-rgb), 0.1) 100%);
+  box-shadow: 0 2px 6px rgba(var(--theme-primary-rgb), 0.08);
+}
+
+.submenuItemActive .menuText {
+  color: var(--theme-primary);
+  font-weight: 700;
+}
+
+.submenuItem:hover:not(.primaryActive):not(.secondaryActive) {
+  background: rgba(249, 250, 251, 0.6);
+}
+
+/* Nested submenu items - instant */
+.nestedSubmenuItem {
+  border-radius: 6px;
+  transition: background-color 100ms ease;
+}
+
+.nestedSubmenuItemActive {
+  background: linear-gradient(135deg,
+      rgba(var(--theme-primary-rgb), 0.08) 0%,
+      rgba(var(--theme-primary-rgb), 0.08) 100%);
+}
+
+.nestedSubmenuItemActive .menuText {
+  color: var(--theme-primary);
+  font-weight: 700;
+}
+
+.nestedSubmenuItem:hover:not(.primaryActive) {
+  background: rgba(249, 250, 251, 0.5);
+}
+
+/* Dropdown border indicator - no animation */
+.dropdownBorder {
+  border-left: 2px solid rgba(var(--theme-primary-rgb), 0.15);
+}
+
+.dropdownBorder:hover {
+  border-left-color: rgba(var(--theme-primary-rgb), 0.25);
+}
+
+/* Collapsed sidebar icon-only mode */
+.collapsedMenuItem {
+  justify-content: center;
+  padding: 10px;
+}
+
+.collapsedMenuItem .iconWrapper {
+  margin: 0;
+}
+
+/* Bottom menu items styling */
+.bottomMenuItem {
+  border-top: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+/* User profile section - styles handled inline with React for dynamic theming */
+.userProfile {
+  /* Styles moved to inline for dynamic theme support */
+}
+
+.userAvatar {
+  /* Styles moved to inline for dynamic theme support */
+}
+
+/* Resize handle styling */
+.resizeHandle {
+  width: 4px;
+  background: transparent;
+  transition: background 0.2s ease;
+  cursor: col-resize;
+}
+
+.resizeHandle:hover,
+.resizeHandle:active {
+  background: rgba(var(--theme-primary-rgb), 0.3);
+}
+
+.resizeIndicator {
+  width: 3px;
+  height: 48px;
+  background: rgba(209, 213, 219, 0.6);
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.resizeHandle:hover .resizeIndicator,
+.resizeHandle:active .resizeIndicator {
+  background: var(--theme-primary);
+  box-shadow: 0 2px 8px rgba(var(--theme-primary-rgb), 0.4);
+}
+
+/* Scrollbar styling for modern look */
+.menuScrollContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.menuScrollContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.menuScrollContainer::-webkit-scrollbar-thumb {
+  background: rgba(209, 213, 219, 0.5);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.menuScrollContainer::-webkit-scrollbar-thumb:hover {
+  background: rgba(209, 213, 219, 0.8);
+}
+
+/* Accessibility: Maintain focus without harsh borders */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--theme-primary-rgb), 0.15);
+  border-radius: 8px;
+}
